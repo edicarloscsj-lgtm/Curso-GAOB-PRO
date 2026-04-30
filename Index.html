@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAOB PRO | Gestão Administrativa e Operacional</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            red: '#B91C1C', // Vermelho emergência
+                            dark: '#0F172A', // Azul escuro institucional
+                            gray: '#334155', // Grafite
+                            gold: '#EAB308', // Destaque premium
+                            green: '#16A34A', // Sucesso/Aprovação
+                            blue: '#2563EB' // Curriculo Expert
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #B91C1C; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #991b1b; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Video Aspect Ratio - Player Inteligente */
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius: 0.5rem; background-color: #000; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+        
+        /* Fullscreen customizado para o container */
+        #main-viewer-container:fullscreen {
+            padding-bottom: 0;
+            height: 100vh;
+            border-radius: 0;
+        }
+
+        /* Estilo do Certificado */
+        .certificado-bg {
+            background: url('https://www.transparenttextures.com/patterns/cream-paper.png'), #fff;
+            border: 8px solid #0F172A;
+            outline: 4px solid #EAB308;
+            outline-offset: -12px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- ==========================================
+         VISÃO 1: LANDING PAGE (Vendas)
+    =========================================== -->
+    <div id="view-landing" class="fade-in block">
+        <!-- Navbar -->
+        <nav class="bg-brand-dark text-white p-4 shadow-lg sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <!-- Marca customizada adaptada -->
+                <div class="brand flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/d/1fBC7kjobTDiMWDYz4oqoghwmzh83-cds" alt="GAOB" class="h-14 w-auto object-contain drop-shadow-md">
+                    <div class="hidden sm:block">
+                        <h1 class="text-xl font-bold tracking-wider leading-none">GAOB <span class="text-brand-red">PRO</span></h1>
+                        <p class="text-[0.60rem] text-gray-400 uppercase tracking-widest mt-1">Gestão Administrativa e Operacional<br>para Bombeiros Civis</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex gap-6 font-semibold text-sm">
+                    <a href="#modulos" class="hover:text-brand-red transition">Aulas</a>
+                    <a href="#coordenador" class="hover:text-brand-red transition">Coordenador</a>
+                    <a href="#depoimentos" class="hover:text-brand-red transition">Depoimentos</a>
+                    <a href="#faq" class="hover:text-brand-red transition">Dúvidas</a>
+                </div>
+                <button onclick="toggleLoginModal()" class="bg-brand-red hover:bg-red-800 px-5 py-2 rounded-md font-bold transition flex items-center gap-2 cursor-pointer z-50 relative">
+                    <i class="fa-solid fa-user-lock"></i> <span class="hidden sm:inline">Área do Aluno</span><span class="sm:hidden">Entrar</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="bg-brand-dark text-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-20 lg:py-32 relative z-10 flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 space-y-6 text-center lg:text-left">
+                    <div class="inline-block bg-brand-red/20 border border-brand-red text-brand-red px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-2">
+                        Curso Profissionalizante
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
+                        Do Tático à Liderança: <br>
+                        <span class="text-brand-red">Domine a Gestão</span> de Emergências
+                    </h1>
+                    <p class="text-gray-300 text-lg md:text-xl">
+                        Capacitação avançada para Bombeiros Civis que desejam assumir cargos de liderança. Domine relatórios, inspeções, AVCB, NRs e gestão de equipes de alta performance.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start">
+                        <a href="https://mpago.la/174B4K7" target="_blank" class="bg-brand-red hover:bg-red-800 text-white text-center font-bold py-4 px-8 rounded-lg text-lg shadow-lg shadow-red-900/50 transition transform hover:-translate-y-1">
+                            Garantir Minha Vaga Agora
+                        </a>
+                        <a href="https://wa.me/5571992756180?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20GAOB%20PRO." target="_blank" class="bg-transparent border-2 border-green-500 hover:bg-green-500 text-white text-center font-bold py-4 px-8 rounded-lg text-lg transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i> Falar com Suporte
+                        </a>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-2"><i class="fa-solid fa-lock"></i> Pagamento 100% seguro pelo Mercado Pago</p>
+                </div>
+                
+                <div class="lg:w-1/2 flex justify-center mt-8 lg:mt-0">
+                    <div class="relative w-full max-w-md bg-slate-800 p-8 rounded-2xl shadow-2xl border border-slate-700">
+                        <div class="absolute -top-6 -right-6 bg-brand-gold text-brand-dark font-bold rounded-full w-24 h-24 flex items-center justify-center text-center leading-tight shadow-lg border-4 border-slate-800 transform rotate-12">
+                            Certificado<br>Incluso
+                        </div>
+                        <i class="fa-solid fa-file-signature text-6xl text-brand-red mb-6 block text-center"></i>
+                        <h3 class="text-2xl font-bold text-center mb-4">Para quem é este curso?</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-green mt-1"></i> <span>Bombeiros Civis buscando promoção.</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-green mt-1"></i> <span>Chefes de equipe e Líderes de brigada.</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-green mt-1"></i> <span>Técnicos de Segurança do Trabalho (TST).</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-green mt-1"></i> <span>Profissionais de shoppings, aeroportos e indústrias.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Modulos Section -->
+        <section id="modulos" class="py-20 px-4 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-brand-dark mb-4">Grade Curricular do GAOB PRO</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Conteúdo direto e sem enrolação, focado no que realmente importa para a sua ascensão profissional.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Mod 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 border-t-4 border-t-brand-red">
+                    <h3 class="text-lg font-bold text-brand-dark mb-2"><span class="text-brand-red mr-2">🔥 MÓDULO 01</span> Fundamentos e Atuação</h3>
+                    <p class="text-gray-500 text-xs font-semibold mb-3">OBJETIVO: Apresentar os fundamentos da profissão de Bombeiro Civil, suas atribuições, postura profissional e atuação em diferentes cenários de emergência.</p>
+                    <ul class="text-sm text-gray-700 space-y-1.5 list-disc pl-4">
+                        <li>Conceito e importância do Bombeiro Civil</li>
+                        <li>Diferença entre Bombeiro Civil e Militar</li>
+                        <li>Áreas de atuação (indústria, aeroporto, eventos, condomínios)</li>
+                        <li>Perfil profissional e ética</li>
+                        <li>Rotina operacional</li>
+                        <li>Tipos de ocorrência (incêndios, primeiros socorros, evacuação)</li>
+                        <li>Noções de prevenção</li>
+                    </ul>
+                </div>
+
+                <!-- Mod 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 border-t-4 border-t-brand-red">
+                    <h3 class="text-lg font-bold text-brand-dark mb-2"><span class="text-brand-red mr-2">🚒 MÓDULO 02</span> Sistemas de Proteção</h3>
+                    <p class="text-gray-500 text-xs font-semibold mb-3">OBJETIVO: Ensinar os principais sistemas de prevenção e combate a incêndio utilizados em edificações e ambientes operacionais.</p>
+                    <ul class="text-sm text-gray-700 space-y-1.5 list-disc pl-4">
+                        <li>Tipos de extintores (água, pó químico, CO₂)</li>
+                        <li>Sistemas de hidrantes</li>
+                        <li>Sprinklers (chuveiros automáticos)</li>
+                        <li>Detectores de fumaça e calor</li>
+                        <li>Alarmes de incêndio</li>
+                        <li>Iluminação de emergência e Sinalização de segurança</li>
+                        <li>Casa de bombas</li>
+                    </ul>
+                </div>
+
+                <!-- Mod 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 border-t-4 border-t-brand-red">
+                    <h3 class="text-lg font-bold text-brand-dark mb-2"><span class="text-brand-red mr-2">📊 MÓDULO 03</span> Gestão Administrativa</h3>
+                    <p class="text-gray-500 text-xs font-semibold mb-3">OBJETIVO: Capacitar o bombeiro para atuar na gestão de equipes, documentos, escalas e controle operacional.</p>
+                    <ul class="text-sm text-gray-700 space-y-1.5 list-disc pl-4">
+                        <li>Organização da brigada</li>
+                        <li>Gestão de equipes e Escalas de trabalho</li>
+                        <li>Controle de materiais e equipamentos</li>
+                        <li>Relatórios operacionais</li>
+                        <li>Indicadores de desempenho</li>
+                        <li>Comunicação interna</li>
+                        <li>Liderança e tomada de decisão</li>
+                    </ul>
+                </div>
+
+                <!-- Mod 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 border-t-4 border-t-brand-red">
+                    <h3 class="text-lg font-bold text-brand-dark mb-2"><span class="text-brand-red mr-2">📜 MÓDULO 04</span> Legislação Aplicada, AVCB e Normas</h3>
+                    <p class="text-gray-500 text-xs font-semibold mb-3">OBJETIVO: Apresentar as normas legais que regem a atuação do bombeiro civil e os requisitos de segurança contra incêndio.</p>
+                    <ul class="text-sm text-gray-700 space-y-1.5 list-disc pl-4">
+                        <li>O que é AVCB (Auto de Vistoria do Corpo de Bombeiros)</li>
+                        <li>Importância do AVCB</li>
+                        <li>Normas regulamentadoras (NR-23, NR-20, NR-33, NR-35)</li>
+                        <li>Legislação estadual (Corpo de Bombeiros)</li>
+                        <li>Responsabilidades legais</li>
+                        <li>Penalidades e riscos</li>
+                        <li>Documentação obrigatória</li>
+                    </ul>
+                </div>
+
+                <!-- Mod 5 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 border-t-4 border-t-brand-red">
+                    <h3 class="text-lg font-bold text-brand-dark mb-2"><span class="text-brand-red mr-2">🎪 MÓDULO 05</span> Inspeção a Quente e Segurança em Eventos</h3>
+                    <p class="text-gray-500 text-xs font-semibold mb-3">OBJETIVO: Ensinar a atuar em atividades de risco elevado (trabalho a quente) e operações de segurança em eventos.</p>
+                    <ul class="text-sm text-gray-700 space-y-1.5 list-disc pl-4">
+                        <li>O que é trabalho a quente</li>
+                        <li>Riscos envolvidos (faísca, calor, combustão)</li>
+                        <li>Procedimentos de segurança e Permissão de trabalho (PT)</li>
+                        <li>Inspeção antes, durante e após atividade</li>
+                        <li>Segurança em eventos (shows, feiras, estádios)</li>
+                        <li>Controle de público e Rotas de fuga</li>
+                        <li>Plano de emergência em eventos</li>
+                    </ul>
+                </div>
+                
+                 <!-- Bonus -->
+                 <div class="bg-brand-dark p-6 rounded-xl shadow-md border border-brand-gold relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-brand-dark text-xs font-bold px-3 py-1 rounded-bl-lg">INCLUSO NAS AULAS</div>
+                    <div class="w-12 h-12 bg-yellow-500/20 text-brand-gold rounded-lg flex items-center justify-center text-xl font-bold mb-4"><i class="fa-solid fa-file-arrow-down"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-2">Checklists e Modelos Editáveis</h3>
+                    <p class="text-gray-400 text-sm mb-4">Em várias aulas, disponibilizamos arquivos editáveis (como Planilha de Controle de Extintores e Modelos de PT) para você baixar e usar na sua empresa.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Depoimentos -->
+        <section id="depoimentos" class="bg-white py-20 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-brand-dark mb-4">O que dizem nossos alunos</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Profissionais que transformaram suas carreiras e assumiram a liderança em suas equipes.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 p-8 rounded-xl border border-gray-100 shadow-md relative">
+                        <i class="fa-solid fa-quote-left text-4xl text-gray-200 absolute top-6 right-6"></i>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-brand-dark text-white rounded-full flex items-center justify-center font-bold text-xl">CM</div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Carlos Mendes</h4>
+                                <p class="text-xs text-brand-red font-semibold uppercase">Líder de Brigada - Indústria</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm italic leading-relaxed">"Antes do GAOB PRO, eu só apagava incêndio literalmente. Não entendia nada de escalas ou AVCB. Hoje sou o Líder de Brigada da minha planta graças à gestão que aprendi aqui. O módulo de legislação abriu meus olhos!"</p>
+                        <div class="text-brand-gold mt-6 text-sm flex gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-xl border border-gray-100 shadow-md relative">
+                        <i class="fa-solid fa-quote-left text-4xl text-gray-200 absolute top-6 right-6"></i>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-brand-dark text-white rounded-full flex items-center justify-center font-bold text-xl">AS</div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Aline Souza</h4>
+                                <p class="text-xs text-brand-red font-semibold uppercase">Bombeira Civil / TST</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm italic leading-relaxed">"Os modelos de documentos que vem de bônus na Biblioteca GAOB já valem o preço do curso todo. Estou aplicando o checklist de vistorias no shopping onde trabalho e meu gestor até me elogiou pela organização."</p>
+                        <div class="text-brand-gold mt-6 text-sm flex gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-xl border border-gray-100 shadow-md relative">
+                        <i class="fa-solid fa-quote-left text-4xl text-gray-200 absolute top-6 right-6"></i>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-brand-dark text-white rounded-full flex items-center justify-center font-bold text-xl">RF</div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Rafael Freitas</h4>
+                                <p class="text-xs text-brand-red font-semibold uppercase">Supervisor Operacional</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm italic leading-relaxed">"O curso é direto ao ponto e não tem enrolação. A plataforma é fácil de acessar pelo celular. Consegui uma promoção para Supervisor 3 meses após aplicar o que aprendi sobre relatórios operacionais."</p>
+                        <div class="text-brand-gold mt-6 text-sm flex gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coordenador -->
+        <section id="coordenador" class="bg-gray-100 py-16">
+            <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-1/3 flex justify-center">
+                    <div class="w-64 h-64 bg-slate-300 rounded-full border-4 border-brand-red flex items-center justify-center shadow-lg overflow-hidden relative group">
+                        <img src="https://lh3.googleusercontent.com/d/1hA1TST9S4DFK56HDmqpapLz2JvTKasfk" alt="Edicarlos Coelho" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="md:w-2/3 text-center md:text-left">
+                    <h2 class="text-sm text-brand-red font-bold uppercase tracking-wider mb-2">Responsável Técnico e Coordenador</h2>
+                    <h3 class="text-3xl font-bold text-brand-dark mb-4">Edicarlos Coelho</h3>
+                    <p class="text-gray-700 mb-4 font-semibold"><i class="fa-solid fa-id-card text-brand-red mr-2"></i> TST Reg. MTE nº 0017946/BA</p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Profissional com vasta experiência prática no campo de emergências. Especialista em unir a técnica tática exigida na ponta da mangueira com a gestão documental e estratégica exigida pelas grandes diretorias.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dúvidas (FAQ) -->
+        <section id="faq" class="py-20 px-4 bg-white">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-brand-dark mb-4">Dúvidas Frequentes</h2>
+                    <p class="text-gray-600">Tudo o que você precisa saber sobre o acesso e os materiais do curso GAOB PRO.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-gray-50 rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
+                        <h4 class="font-bold text-brand-dark text-lg mb-2 flex items-center gap-2"><i class="fa-solid fa-circle-question text-brand-red"></i> O curso tem certificado?</h4>
+                        <p class="text-gray-600 text-sm md:pl-7 leading-relaxed">Sim. Ao concluir todos os módulos e os quizzes, você recebe automaticamente seu certificado de 60 horas com validade nacional, contendo QR Code de verificação e assinatura do Responsável Técnico.</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
+                        <h4 class="font-bold text-brand-dark text-lg mb-2 flex items-center gap-2"><i class="fa-solid fa-circle-question text-brand-red"></i> Por quanto tempo tenho acesso ao curso?</h4>
+                        <p class="text-gray-600 text-sm md:pl-7 leading-relaxed">Você terá acesso total à plataforma de aulas e a todos os downloads de check-lists e modelos de relatórios por 12 meses a partir da data de liberação do seu pagamento.</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
+                        <h4 class="font-bold text-brand-dark text-lg mb-2 flex items-center gap-2"><i class="fa-solid fa-circle-question text-brand-red"></i> Quais são as formas de pagamento?</h4>
+                        <p class="text-gray-600 text-sm md:pl-7 leading-relaxed">Você pode pagar com Cartão de Crédito (em até 12x), PIX (liberação imediata) ou Boleto Bancário. Todo o processo é realizado de forma 100% segura através do Mercado Pago.</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
+                        <h4 class="font-bold text-brand-dark text-lg mb-2 flex items-center gap-2"><i class="fa-solid fa-circle-question text-brand-red"></i> Terei suporte se tiver dúvidas técnicas ou sobre o curso?</h4>
+                        <p class="text-gray-600 text-sm md:pl-7 leading-relaxed">Com certeza. Todos os nossos alunos possuem acesso a um contato de suporte direto via WhatsApp para resolver qualquer dificuldade de acesso ou para tirar dúvidas sobre a aplicação do conteúdo no dia a dia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="py-20 px-4 text-center bg-brand-dark relative overflow-hidden">
+             <!-- Background overlay fake pattern -->
+             <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+            <div class="relative z-10">
+                <h2 class="text-3xl font-bold text-white mb-6">Pronto para dar o próximo passo na sua carreira?</h2>
+                <a href="https://mpago.la/174B4K7" target="_blank" class="inline-block bg-brand-red hover:bg-red-700 text-white font-bold py-4 px-10 rounded-lg text-xl shadow-xl transition transform hover:scale-105 border border-red-500">
+                    <i class="fa-solid fa-cart-shopping mr-2"></i> Comprar Agora (Mercado Pago)
+                </a>
+            </div>
+        </section>
+        
+        <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm border-t border-gray-800">
+            <p>&copy; 2026 GAOB PRO - Gestão Administrativa e Operacional para Bombeiros Civis.</p>
+        </footer>
+    </div>
+
+    <!-- ==========================================
+         MODAL DE LOGIN
+    =========================================== -->
+    <div id="login-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-[60] hidden">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full mx-4 relative transform transition-all scale-95 opacity-0" id="login-card">
+            <button onclick="toggleLoginModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 cursor-pointer">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-red-100 text-brand-red rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                    <i class="fa-solid fa-user-lock"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-brand-dark">Acesso do Aluno</h3>
+                <p class="text-sm text-gray-500 mt-1">Insira seu E-mail cadastrado.</p>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+                    <input type="email" id="login-input" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-brand-red focus:border-brand-red outline-none transition" placeholder="seuemail@exemplo.com">
+                </div>
+                <button id="btn-login" onclick="realLogin()" class="w-full bg-brand-red hover:bg-red-800 text-white font-bold py-3 px-4 rounded-md transition shadow-md flex justify-center items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-right-to-bracket"></i> Entrar na Plataforma
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         POPUP CUSTOMIZADO (ALERTAS PROFISSIONAIS)
+    =========================================== -->
+    <div id="custom-alert" class="fixed inset-0 bg-brand-dark/90 flex items-center justify-center z-[70] hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-sm w-full mx-4 transform scale-95 transition-transform duration-300 text-center" id="custom-alert-box">
+            <div id="alert-icon-container" class="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4">
+                <i id="alert-icon" class="fa-solid fa-circle-exclamation"></i>
+            </div>
+            <h3 id="alert-title" class="text-2xl font-bold text-brand-dark mb-2">Atenção</h3>
+            <p id="alert-message" class="text-gray-600 text-sm mb-6 leading-relaxed">Mensagem.</p>
+            <button onclick="closeCustomAlert()" id="alert-btn" class="bg-brand-red hover:bg-red-800 text-white px-6 py-3 rounded-lg font-bold w-full transition shadow-md cursor-pointer">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL DE QUIZ (Dinâmico)
+    =========================================== -->
+    <div id="quiz-modal" class="fixed inset-0 bg-brand-dark/95 flex items-center justify-center z-[80] hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl mx-4 transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]" id="quiz-box">
+            <div class="p-5 bg-brand-dark text-white rounded-t-xl flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold text-lg flex items-center gap-2"><i class="fa-solid fa-clipboard-question text-brand-gold"></i> Avaliação do Módulo</h3>
+                    <p class="text-xs text-gray-400" id="quiz-aula-titulo">Módulo</p>
+                </div>
+                <button onclick="fecharQuiz()" class="text-gray-400 hover:text-white transition cursor-pointer"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto flex-1" id="quiz-perguntas-container">
+                <!-- As perguntas serão injetadas aqui pelo JS -->
+            </div>
+            <div class="p-5 border-t border-gray-200 bg-gray-50 rounded-b-xl flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-500 font-semibold text-center sm:text-left" id="quiz-instrucao-rodape"><i class="fa-solid fa-circle-info"></i> É necessário acertar 4 de 6 para concluir a aula.</p>
+                <button onclick="enviarQuiz()" class="w-full sm:w-auto bg-brand-green hover:bg-green-700 text-white px-6 py-2.5 rounded-lg font-bold transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i> Enviar Respostas
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL MEU CERTIFICADO
+    =========================================== -->
+    <div id="certificado-modal" class="fixed inset-0 bg-black/90 flex items-center justify-center z-[90] hidden opacity-0 transition-opacity duration-300 p-4">
+        <div class="w-full max-w-4xl relative transform scale-95 transition-transform duration-300 flex flex-col" id="certificado-box">
+            
+            <!-- Prévia Visual do Certificado -->
+            <div class="certificado-bg p-8 md:p-12 text-center rounded-sm shadow-2xl relative overflow-hidden z-10">
+                
+                <!-- MARCA D'ÁGUA DA LOGO NO FUNDO -->
+                <img src="https://lh3.googleusercontent.com/d/1fBC7kjobTDiMWDYz4oqoghwmzh83-cds" alt="Marca D'água" class="absolute inset-0 m-auto w-1/2 md:w-1/3 opacity-10 object-contain pointer-events-none -z-10">
+
+                <!-- Selo Dourado -->
+                <div class="absolute top-8 right-8 text-brand-gold opacity-30 hidden md:block">
+                    <i class="fa-solid fa-award text-8xl"></i>
+                </div>
+
+                <h1 class="text-3xl md:text-5xl font-extrabold text-brand-dark uppercase tracking-widest mb-2 border-b-2 border-brand-red inline-block pb-2">Certificado de Conclusão</h1>
+                <p class="text-gray-600 font-medium uppercase tracking-widest mt-4">A Coordenação do GAOB PRO certifica que</p>
+                <h2 class="text-3xl md:text-5xl font-bold text-brand-red my-6" id="cert-nome-aluno">Nome do Aluno</h2>
+                <p class="text-gray-700 leading-relaxed max-w-2xl mx-auto text-sm md:text-lg">
+                    Concluiu com êxito o curso de capacitação em <strong>Gestão Administrativa e Operacional para Bombeiros Civis</strong>, cumprindo a carga horária de <strong>60 horas</strong> e sendo aprovado(a) em todas as avaliações teóricas.
+                </p>
+                
+                <div class="mt-8 md:mt-12 flex flex-col md:flex-row justify-between items-center px-4 md:px-16 gap-8">
+                    <div class="text-center">
+                        <div class="w-48 border-b border-brand-dark mx-auto mb-2"></div>
+                        <p class="font-bold text-brand-dark text-sm">Edicarlos Coelho</p>
+                        <p class="text-xs text-gray-500">Coordenador / TST MTE 0017946/BA</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-gray-100 p-2 rounded border border-gray-300 inline-block mb-2">
+                            <i class="fa-solid fa-qrcode text-4xl text-gray-800"></i>
+                        </div>
+                        <p class="text-[10px] text-gray-400 uppercase">Validação Eletrônica</p>
+                    </div>
+                </div>
+
+                <!-- Adição do Texto de Validade Legal -->
+                <div class="mt-8 text-[9px] md:text-[10px] text-gray-500 text-center border-t border-gray-200 pt-4 relative z-20">
+                    <p>O documento com a assinatura digital tem a mesma validade de um documento com assinatura física e é regulamentado pelo Decreto nº 10.543, de 13/11/2020.</p>
+                </div>
+            </div>
+
+            <!-- Botões de Ação do Certificado -->
+            <div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="window.print()" class="bg-brand-dark hover:bg-gray-800 text-white px-8 py-3 rounded-lg font-bold transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-print"></i> Imprimir / Salvar PDF
+                </button>
+                <button onclick="fecharCertificado()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-8 py-3 rounded-lg font-bold transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar ao Painel
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         VISÃO 2: PAINEL DO ALUNO (DASHBOARD) - Totalmente Responsivo
+    =========================================== -->
+    <div id="view-dashboard" class="hidden h-screen flex-col md:flex-row bg-gray-100 overflow-hidden fade-in relative">
+        
+        <!-- Navbar Mobile do Dashboard -->
+        <div class="md:hidden bg-brand-dark text-white p-4 flex justify-between items-center z-30 flex-shrink-0 shadow-md">
+            <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/d/1fBC7kjobTDiMWDYz4oqoghwmzh83-cds" alt="GAOB" class="h-8 w-auto">
+                <span class="font-bold tracking-wider text-sm">GAOB <span class="text-brand-red">PRO</span></span>
+            </div>
+            <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white cursor-pointer"><i class="fa-solid fa-bars text-2xl"></i></button>
+        </div>
+
+        <!-- Overlay do Menu Mobile -->
+        <div id="mobile-sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden" onclick="toggleMobileMenu()"></div>
+
+        <!-- Sidebar Menu (Drawer no Mobile) -->
+        <aside class="bg-brand-dark text-gray-300 w-72 flex-shrink-0 flex flex-col h-full absolute md:relative transition-transform transform -translate-x-full md:translate-x-0 z-50 shadow-xl overflow-y-auto" id="sidebar">
+            <div class="p-4 bg-gray-900 border-b border-gray-800 flex justify-between items-center sticky top-0 z-10 hidden md:flex">
+                <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/d/1fBC7kjobTDiMWDYz4oqoghwmzh83-cds" alt="GAOB" class="h-8 w-auto">
+                    <span class="font-bold text-white tracking-wider">GAOB <span class="text-brand-red">PRO</span></span>
+                </div>
+            </div>
+            
+            <!-- Botão fechar apenas no mobile -->
+            <div class="md:hidden flex justify-end p-4 border-b border-gray-800">
+                <button onclick="toggleMobileMenu()" class="text-gray-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            </div>
+            
+            <!-- User Info & Gamificação Dinâmica -->
+            <div class="p-5 border-b border-gray-800 text-center relative overflow-hidden group">
+                <div class="absolute inset-0 bg-brand-red/5 group-hover:bg-brand-red/10 transition"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-slate-700 rounded-full mx-auto flex items-center justify-center border-2 border-brand-red mb-3 shadow-lg">
+                        <i class="fa-solid fa-user-shield text-2xl text-gray-300"></i>
+                    </div>
+                    <p class="font-bold text-white text-base" id="aluno-nome-display">Carregando...</p>
+                    
+                    <!-- Nível Gamificado -->
+                    <div class="flex items-center justify-center gap-2 mt-1 mb-3">
+                        <i class="fa-solid fa-medal text-brand-gold text-lg"></i>
+                        <span class="text-xs text-brand-gold font-bold uppercase tracking-widest" id="aluno-nivel-display">Recruta</span>
+                    </div>
+
+                    <!-- Barra de XP -->
+                    <div class="w-full bg-gray-800 h-2.5 rounded-full overflow-hidden border border-gray-700">
+                        <div id="aluno-xp-bar" class="bg-brand-green h-full rounded-full transition-all duration-1000 ease-out" style="width: 0%;"></div>
+                    </div>
+                    <div class="flex justify-between mt-1 px-1">
+                        <p class="text-[10px] text-gray-500 font-bold tracking-wider">XP: <span id="aluno-xp-texto">0</span></p>
+                        <p class="text-[10px] text-gray-500">Próx. Nível</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="flex-1 py-4" id="nav-links">
+                <ul class="space-y-1 px-3">
+                    <li>
+                        <a href="#" onclick="if(window.innerWidth < 768) toggleMobileMenu();" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-brand-red text-white font-medium transition shadow-md">
+                            <i class="fa-solid fa-play-circle w-5 text-center"></i> Sala de Aula
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://drive.google.com/sua-apostila-geral-aqui" target="_blank" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition">
+                            <i class="fa-solid fa-book w-5 text-center"></i> Apostila Geral
+                        </a>
+                    </li>
+                    <li>
+                        <!-- PODCAST EXCLUSIVO -->
+                        <a href="#" onclick="abrirPodcast()" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition">
+                            <i class="fa-solid fa-podcast w-5 text-center text-purple-400"></i> Podcast GAOB
+                        </a>
+                    </li>
+                    <li class="pt-4 border-t border-gray-800 mt-4">
+                        <a href="#" onclick="abrirProvaFinal()" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:text-brand-red hover:bg-gray-800 transition">
+                            <i class="fa-solid fa-graduation-cap w-5 text-center text-brand-red"></i> Prova Final (10 Perg.)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="verificarCertificado()" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition">
+                            <i class="fa-solid fa-award w-5 text-center text-brand-gold"></i> Meu Certificado
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- CURRÍCULO EXPERT BANNER -->
+                <div class="px-4 mt-8">
+                    <a href="https://edicarloscsj-lgtm.github.io/curriculo-expert/" target="_blank" class="bg-brand-blue hover:bg-blue-700 text-white rounded-lg p-4 flex flex-col items-center text-center transition shadow-lg border border-blue-500 group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-white/10 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                        <i class="fa-solid fa-file-signature text-3xl mb-2 text-blue-200"></i>
+                        <span class="text-xs font-bold uppercase tracking-wider">Crie seu Currículo</span>
+                        <span class="text-[10px] opacity-80 mt-1">Acesso Curriculo Expert</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="p-4 border-t border-gray-800 mt-auto">
+                <button onclick="logout()" class="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition w-full p-2 rounded hover:bg-gray-800 cursor-pointer">
+                    <i class="fa-solid fa-power-off"></i> Sair da Plataforma
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col h-full overflow-hidden bg-[#F8FAFC]">
+            <div class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8" id="dashboard-content">
+                
+                <div id="section-sala-aula" class="max-w-7xl mx-auto flex flex-col xl:flex-row gap-6">
+                    
+                    <!-- Área do Visualizador (Player + Slides Integrados) -->
+                    <div class="xl:w-2/3 flex flex-col gap-4">
+                        
+                        <!-- CONTROLES DO VISUALIZADOR (Abas e Tela Cheia) -->
+                        <div class="flex flex-col sm:flex-row justify-between items-center bg-white p-1.5 rounded-lg shadow-sm border border-gray-200 gap-2">
+                            <!-- Abas Video/Slide -->
+                            <div class="flex gap-2 w-full sm:w-auto" id="viewer-tabs">
+                                <button id="tab-btn-video" onclick="switchViewerTab('video')" class="flex-1 sm:flex-none px-4 py-2 text-sm font-bold rounded-md bg-brand-red text-white transition shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-solid fa-video"></i> Vídeo
+                                </button>
+                                <button id="tab-btn-slide" onclick="switchViewerTab('slide')" class="flex-1 sm:flex-none px-4 py-2 text-sm font-bold rounded-md bg-transparent text-gray-600 hover:bg-gray-100 transition flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-brands fa-google-drive"></i> Slides
+                                </button>
+                            </div>
+                            <!-- Botão Tela Cheia -->
+                            <button id="btn-tela-cheia" onclick="abrirTelaCheia()" class="w-full sm:w-auto px-4 py-2 text-sm font-bold rounded-md bg-gray-100 text-gray-700 hover:bg-gray-200 transition flex items-center justify-center gap-2 border border-gray-300 cursor-pointer">
+                                <i class="fa-solid fa-expand"></i> Tela Cheia
+                            </button>
+                        </div>
+
+                        <!-- Quadro Principal do Visualizador -->
+                        <div class="bg-black rounded-xl shadow-lg overflow-hidden border border-gray-300 relative group" id="fullscreen-wrapper">
+                            <div class="video-container" id="main-viewer-container">
+                                <div class="w-full h-full flex flex-col items-center justify-center bg-gray-900 text-gray-400 p-4 text-center">
+                                    <i class="fa-solid fa-spinner fa-spin text-4xl mb-4 text-brand-red"></i>
+                                    <p class="text-sm font-medium">Carregando visualizador...</p>
+                                </div>
+                            </div>
+                            <!-- Botão fechar tela cheia -->
+                            <button id="btn-fechar-fullscreen" onclick="fecharTelaCheia()" class="hidden absolute top-4 right-4 bg-brand-red text-white px-4 py-2 rounded font-bold shadow-lg z-50 hover:bg-red-800 transition cursor-pointer">
+                                <i class="fa-solid fa-compress mr-2"></i> Fechar Tela Cheia
+                            </button>
+                        </div>
+
+                        <!-- Info da Aula e Botões Inferiores -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                            <div class="flex-1">
+                                <span id="current-class-module" class="text-[10px] font-bold bg-red-100 text-brand-red px-2 py-1 rounded uppercase tracking-wider">Módulo</span>
+                                <h2 class="text-xl md:text-2xl font-extrabold text-brand-dark mt-1" id="current-class-title">Bem-vindo ao Curso</h2>
+                                <p id="current-class-desc" class="text-gray-500 text-sm mt-1">Carregando informações...</p>
+                            </div>
+                            
+                            <div class="flex flex-col gap-2 w-full md:w-auto">
+                                <!-- Botão de Baixar Brinde / Checklist -->
+                                <div id="container-brinde" class="hidden">
+                                    <a id="btn-baixar-brinde" href="#" target="_blank" class="w-full bg-brand-gold text-brand-dark hover:bg-yellow-500 font-bold px-6 py-2 rounded-lg text-sm transition-all flex items-center justify-center gap-2 shadow-sm border border-yellow-600">
+                                        <i class="fa-solid fa-gift"></i> Baixar Material Editável
+                                    </a>
+                                </div>
+
+                                <!-- Botão que abre o QUIZ -->
+                                <button onclick="abrirQuiz()" id="btn-concluir" class="w-full bg-brand-dark hover:bg-gray-800 text-white px-6 py-3 rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-sm group hidden cursor-pointer">
+                                    <i class="fa-solid fa-clipboard-list text-brand-gold text-lg group-hover:scale-110 transition-transform"></i> <span id="text-btn-concluir">Fazer Quiz e Concluir</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Menu Lateral de Módulos (Playlist) -->
+                    <div class="xl:w-1/3 bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col max-h-[85vh]">
+                        <div class="p-5 bg-brand-dark text-white font-bold flex justify-between items-center border-b-4 border-brand-red">
+                            <span class="tracking-wide">Conteúdo do Curso</span>
+                            <i class="fa-solid fa-list-ul text-brand-red"></i>
+                        </div>
+                        <div class="flex-1 overflow-y-auto p-3 space-y-3" id="module-accordion">
+                            <div class="p-8 text-center text-sm text-gray-500">
+                                <i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-brand-red"></i><br>Sincronizando com o banco de dados...
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- End Sala Aula -->
+
+            </div>
+        </main>
+    </div>
+
+    <!-- SCRIPT DE FUNCIONAMENTO INTEIRO (AGORA USANDO FETCH API PARA VERCEL) -->
+    <script>
+        // === ATENÇÃO: COLE AQUI A URL DO SEU NOVO WEB APP DO GOOGLE APPS SCRIPT ===
+        // Isso é o que permite o site hospedado na Vercel "conversar" com a sua Planilha
+        const API_URL = "https://script.google.com/macros/s/AKfycby5Yl5pr38CsHqm1PBTgwT9s1acUp28qrea7gpjf_hzT8LDIEVfGXttq1vgc2Y0KiuV/exec"; 
+
+        let aulasGlobais = [];
+        let alunoLogado = { email: "", nome: "", xp: 0, concluidas: [] };
+        let aulaAtualAtiva = null;
+        let urlVideoAtual = "";
+        let urlSlideAtual = "";
+        let moduloParaQuiz = ""; 
+
+        // ==========================================
+        // BANCO DE QUIZZES (Por Módulo)
+        // ==========================================
+        const bancoDeQuizzes = {
+            "Módulo 01": [
+                { pergunta: "Qual a principal diferença entre Bombeiro Civil e Militar?", opcoes: ["O Civil atua na segurança pública.", "O Civil atua em âmbito privado e preventivo.", "O Militar é apenas voluntário.", "Não há nenhuma diferença prática."], correta: 1 },
+                { pergunta: "Onde o Bombeiro Civil atua predominantemente?", opcoes: ["Resgate em rodovias federais", "Prevenção em indústrias, shoppings e eventos", "Patrulha ambiental do Estado", "Operações exclusivas de guerra"], correta: 1 },
+                { pergunta: "Sobre o perfil profissional e ética, é INCORRETO afirmar que:", opcoes: ["O sigilo das informações da empresa é fundamental.", "A apresentação pessoal reflete na autoridade do profissional.", "O Bombeiro Civil pode dar entrevistas à imprensa em nome da empresa sem autorização.", "A disciplina e o respeito à hierarquia são pilares da profissão."], correta: 2 },
+                { pergunta: "Na rotina operacional, qual a principal ação preventiva?", opcoes: ["Acionar o alarme de incêndio diariamente", "Inspecionar rotas de fuga e extintores", "Desligar a casa de bombas para economizar energia", "Fazer manutenção nos elevadores"], correta: 1 },
+                { pergunta: "Ao chegar na cena de uma ocorrência de APH, o primeiro passo é:", opcoes: ["Checar os sinais vitais", "Fazer RCP imediatamente", "Garantir a segurança do local/cena", "Imobilizar a cervical"], correta: 2 },
+                { pergunta: "Em uma evacuação de emergência, qual o foco principal do Bombeiro Civil?", opcoes: ["Salvar os equipamentos caros da empresa", "Combater o fogo sozinho enquanto o prédio queima", "Orientar o fluxo de pessoas para o ponto de encontro com calma", "Trancar as portas para evitar saques"], correta: 2 }
+            ],
+            "Módulo 02": [
+                { pergunta: "Qual extintor é indicado para equipamentos elétricos energizados?", opcoes: ["Água Pressurizada", "Espuma Mecânica", "Gás Carbônico (CO2)", "Pó Químico BC"], correta: 2 },
+                { pergunta: "Qual a função do sistema de Sprinklers?", opcoes: ["Iluminar a rota de fuga", "Detectar monóxido de carbono", "Liberar água automaticamente ao atingir determinada temperatura", "Acionar o corpo de bombeiros militar"], correta: 2 },
+                { pergunta: "Na Casa de Bombas, a bomba 'Jockey' serve para:", opcoes: ["Fornecer a pressão máxima durante o combate", "Manter a rede pressurizada compensando pequenos vazamentos", "Bombear água potável para o prédio", "Sinalizar que a bomba principal queimou"], correta: 1 },
+                { pergunta: "O hidrante de parede deve, obrigatoriamente, ser acompanhado de:", opcoes: ["Uma maca rígida", "Uma caixa com mangueiras, esguicho e chave Storz", "Um extintor de água", "Um detector de fumaça dentro da caixa"], correta: 1 },
+                { pergunta: "Qual o objetivo da Iluminação de Emergência?", opcoes: ["Economizar energia durante o expediente", "Garantir luminosidade para evacuação segura em caso de queda de energia", "Avisar que o alarme foi acionado", "Substituir a luz natural"], correta: 1 },
+                { pergunta: "Ao inspecionar um extintor, o que NÃO precisa ser verificado mensalmente?", opcoes: ["O lacre e a cupilha", "O ponteiro do manômetro (pressão)", "O peso total do extintor", "A pintura da parede atrás do extintor"], correta: 3 }
+            ],
+            "Módulo 03": [
+                { pergunta: "Qual a principal função do Líder de Brigada (Gestor)?", opcoes: ["Apagar incêndios mais rápido que os outros", "Fazer a gestão da equipe, escalas, relatórios e garantir prontidão", "Fazer o trabalho que a equipe não quer fazer", "Apenas inspecionar extintores"], correta: 1 },
+                { pergunta: "O que é um Relatório Operacional de Turno (ROT)?", opcoes: ["Um documento que registra apenas ocorrências com vítimas", "O registro diário das rondas, pendências e passagem de serviço", "Um ofício para o Corpo de Bombeiros Militar", "Uma planilha de controle de ponto do RH"], correta: 1 },
+                { pergunta: "Para que serve a elaboração correta de Escalas de Trabalho?", opcoes: ["Para punir os funcionários atrasados", "Para garantir que o posto de serviço nunca fique desguarnecido", "Para economizar no pagamento de vale-transporte", "Para o líder trabalhar menos dias"], correta: 1 },
+                { pergunta: "Na gestão de materiais (EPI/EPR), o controle eficiente visa:", opcoes: ["Comprar o equipamento mais barato", "Garantir que a equipe tenha recursos em bom estado para resposta imediata", "Esconder equipamentos novos para não estragarem", "Aumentar o lucro do setor de compras"], correta: 1 },
+                { pergunta: "O que é um Indicador de Desempenho (KPI) na brigada?", opcoes: ["Um crachá usado pelo líder", "Uma luz no painel de alarme", "Uma métrica que avalia eficiência, como 'Tempo de Resposta'", "O salário base do Bombeiro Civil"], correta: 2 },
+                { pergunta: "Na comunicação interna e tomada de decisão durante uma crise, o líder deve:", opcoes: ["Entrar em pânico junto com a equipe", "Centralizar informações e emitir comandos claros e assertivos", "Deixar a equipe decidir o que fazer por votação", "Omitir informações da direção da empresa"], correta: 1 }
+            ],
+            "Módulo 04": [
+                { pergunta: "O que significa a sigla AVCB?", opcoes: ["Aviso de Vistoria do Corpo de Bombeiros", "Auto de Vistoria do Corpo de Bombeiros", "Autorização Voluntária de Combate a Incêndio", "Atestado de Validade de Cilindros de Bombeiros"], correta: 1 },
+                { pergunta: "A Norma Regulamentadora NR-20 trata sobre:", opcoes: ["Trabalho em Altura", "Espaço Confinado", "Segurança com Inflamáveis e Combustíveis", "Equipamento de Proteção Individual"], correta: 2 },
+                { pergunta: "Qual a importância de manter a edificação em conformidade legal (AVCB válido)?", opcoes: ["Apenas para não pagar taxa extra", "Para garantir o seguro do prédio e resguardar a vida e a parte jurídica da empresa", "Para poder realizar eventos sem avisar as autoridades", "Não tem muita importância prática"], correta: 1 },
+                { pergunta: "A NR-33 estabelece regras para qual tipo de ambiente?", opcoes: ["Trabalho a Quente", "Espaços Confinados", "Helipontos", "Cozinhas Industriais"], correta: 1 },
+                { pergunta: "Se ocorrer um incêndio com mortes e o sistema estiver em situação irregular documentada (negligência), o Líder da Brigada pode:", opcoes: ["Ser responsabilizado civil e criminalmente", "Apenas perder o emprego", "Receber uma advertência verbal", "Não sofrer nenhuma consequência legal"], correta: 0 },
+                { pergunta: "Entre os documentos obrigatórios em uma inspeção dos Bombeiros, NÃO é exigido:", opcoes: ["ART de Manutenção dos extintores", "Atestado de treinamento da Brigada de Incêndio", "Holerite (contracheque) de todos os brigadistas", "Plano de Emergência Contra Incêndio"], correta: 2 }
+            ],
+            "Módulo 05": [
+                { pergunta: "O Trabalho a Quente é caracterizado principalmente por:", opcoes: ["Trabalho sob sol intenso", "Atividades que geram faísca, chamas ou calor excessivo", "Trabalho em cozinhas industriais apenas", "Qualquer trabalho acima de 2 metros"], correta: 1 },
+                { pergunta: "Qual documento é essencial emitir antes de um Trabalho a Quente?", opcoes: ["ASO", "CAT", "Permissão de Trabalho (PT)", "PPP"], correta: 2 },
+                { pergunta: "Qual medida NÃO é recomendada durante a liberação de um trabalho a quente?", opcoes: ["Isolar a área", "Remover produtos inflamáveis do raio de ação", "Deixar o trabalho sem supervisão constante", "Ter um extintor próximo operado pelo 'Observador de Fogo'"], correta: 2 },
+                { pergunta: "Na segurança de Grandes Eventos (Shows), o controle de público visa principalmente:", opcoes: ["Vender mais ingressos", "Evitar superlotação, esmagamento e efeito manada em rotas de fuga", "Facilitar o trabalho dos garçons", "Controlar a entrada de menores de idade exclusivamente"], correta: 1 },
+                { pergunta: "Sobre as Rotas de Fuga em estádios e feiras:", opcoes: ["Devem estar sempre bem sinalizadas e totalmente desobstruídas", "Podem ser bloqueadas parcialmente para estandes de vendas", "Não precisam de iluminação, pois o evento já tem muitas luzes", "Devem permanecer trancadas com cadeado até a emergência acontecer"], correta: 0 },
+                { pergunta: "O que é fundamental em um Plano de Emergência de Eventos?", opcoes: ["Ter uma área VIP maior", "A comunicação integrada entre bombeiros, seguranças e serviço médico", "Ter banheiros suficientes", "Não ter limite de capacidade"], correta: 1 }
+            ],
+            "Prova Final": [
+                { pergunta: "Qual o principal diferencial do Gestor/Líder de Bombeiro Civil?", opcoes: ["Sua força física e tempo de corrida", "Sua capacidade de focar no planejamento, mitigação legal e administração de recursos", "Seu conhecimento exclusivo em apagar incêndios", "Não utilizar EPIs"], correta: 1 },
+                { pergunta: "Em qual cenário a bomba principal da Casa de Bombas entra em ação?", opcoes: ["Quando a iluminação de emergência falha", "Quando há uma despressurização drástica na rede (ex: rompimento de sprinkler ou abertura de hidrante)", "A cada hora para testar a água", "Apenas quando o alarme manual é quebrado"], correta: 1 },
+                { pergunta: "A Norma NR-35 trata estritamente sobre as medidas de segurança para:", opcoes: ["Trabalho em Altura", "Operações com Energia Elétrica", "Uso de Maçaricos", "Evacuação de Shopping Centers"], correta: 0 },
+                { pergunta: "O documento AVCB (Auto de Vistoria do Corpo de Bombeiros) atesta que:", opcoes: ["A empresa pagou seus impostos", "A edificação possui as condições de segurança contra incêndio previstas pela legislação", "Apenas os extintores estão na validade", "O edifício está isento de sofrer incêndios"], correta: 1 },
+                { pergunta: "A sigla PT, no contexto de risco, refere-se a:", opcoes: ["Prevenção Total", "Permissão de Trabalho", "Plano de Transição", "Ponto de Tática"], correta: 1 },
+                { pergunta: "Na passagem de serviço, o que o Líder de Brigada deve priorizar?", opcoes: ["Registrar e comunicar pendências estruturais, de material e do efetivo para a equipe entrante", "Discutir o futebol do final de semana", "Apenas contar a quantidade de rádios HT", "Assinar a folha sem ler as ocorrências do turno anterior"], correta: 0 },
+                { pergunta: "Um incêndio classe B (Líquidos Inflamáveis) NÃO deve ser combatido com:", opcoes: ["Extintor de Pó Químico", "Extintor de CO2", "Extintor de Água (risco de espalhamento)", "Espuma Mecânica"], correta: 2 },
+                { pergunta: "Em um evento para 20 mil pessoas, a responsabilidade do Bombeiro Civil foca em:", opcoes: ["Fiscalizar ingressos falsos", "Manter as rotas de escape livres, atuar no APH e supervisionar a estrutura", "Atuar apenas se alguém chamar", "Fazer a segurança do palco contra invasões de fãs"], correta: 1 },
+                { pergunta: "A inspeção em rotas de fuga e saídas de emergência deve ser feita com que frequência operacional?", opcoes: ["Anualmente, para o AVCB", "Constantemente/Diariamente, pois obstruções podem surgir a qualquer momento", "Mensalmente pela manutenção", "Apenas quando houver vistoria"], correta: 1 },
+                { pergunta: "Se a pressão da água cair levemente na rede de incêndio devido a um pequeno vazamento, qual bomba entra para compensar?", picket: "true", opcoes: ["Bomba Principal a Diesel", "Bomba Jockey (Recalque)", "Bomba Drenagem", "Nenhuma, o alarme toca direto"], correta: 1 }
+            ]
+        };
+
+        // MODAL CUSTOMIZADO DE ALERTAS
+        function showCustomAlert(title, message, type = 'error') {
+            const modal = document.getElementById('custom-alert');
+            const box = document.getElementById('custom-alert-box');
+            const iconContainer = document.getElementById('alert-icon-container');
+            const icon = document.getElementById('alert-icon');
+            const btn = document.getElementById('alert-btn');
+            
+            document.getElementById('alert-title').innerText = title;
+            document.getElementById('alert-message').innerText = message;
+
+            if(type === 'error') {
+                iconContainer.className = "w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4 bg-red-100 text-brand-red";
+                icon.className = "fa-solid fa-triangle-exclamation";
+                btn.className = "bg-brand-red hover:bg-red-800 text-white px-6 py-3 rounded-lg font-bold w-full transition shadow-md cursor-pointer";
+            } else if (type === 'success') {
+                iconContainer.className = "w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4 bg-green-100 text-brand-green";
+                icon.className = "fa-solid fa-check-circle";
+                btn.className = "bg-brand-green hover:bg-green-700 text-white px-6 py-3 rounded-lg font-bold w-full transition shadow-md cursor-pointer";
+            } else {
+                iconContainer.className = "w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4 bg-yellow-100 text-brand-gold";
+                icon.className = "fa-solid fa-info-circle";
+                btn.className = "bg-brand-dark hover:bg-gray-800 text-white px-6 py-3 rounded-lg font-bold w-full transition shadow-md cursor-pointer";
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => { modal.classList.remove('opacity-0'); box.classList.remove('scale-95'); }, 10);
+        }
+
+        function closeCustomAlert() {
+            const modal = document.getElementById('custom-alert');
+            const box = document.getElementById('custom-alert-box');
+            modal.classList.add('opacity-0');
+            box.classList.add('scale-95');
+            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        }
+
+        function toggleLoginModal() {
+            const modal = document.getElementById('login-modal');
+            const card = document.getElementById('login-card');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => { card.classList.remove('scale-95', 'opacity-0'); card.classList.add('scale-100', 'opacity-100'); }, 10);
+            } else {
+                card.classList.remove('scale-100', 'opacity-100');
+                card.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => { modal.classList.add('hidden'); }, 300);
+            }
+        }
+
+        // ====== LÓGICA DE LOGIN VIA VERCEL (FETCH API) ======
+        async function realLogin() {
+            const email = document.getElementById('login-input').value.trim();
+            if (!email) { showCustomAlert("Atenção", "Por favor, digite seu E-mail para acessar.", "warning"); return; }
+
+            const btn = document.getElementById('btn-login');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Validando no Banco...';
+            btn.disabled = true;
+
+            // Se o link da API não foi colado, avisa o usuário (ou entra no modo teste)
+            if (API_URL === "COLE_AQUI_A_SUA_URL_DO_APPS_SCRIPT" || API_URL === "") {
+                setTimeout(() => {
+                    showCustomAlert("Modo de Teste", "Você ainda não configurou o link da API no HTML. Estamos simulando uma entrada de teste.", "warning");
+                    entrarPlataforma({ email: email, nome: "Edicarlos Teste", xp: 0, concluidas: [] });
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }, 1000);
+                return;
+            }
+
+            try {
+                // Chama a API do Google Sheets via URL (Funciona na Vercel!)
+                let response = await fetch(`${API_URL}?action=login&email=${encodeURIComponent(email)}`);
+                let data = await response.json();
+
+                if (data.success) {
+                    entrarPlataforma(data.aluno);
+                } else {
+                    showCustomAlert("Acesso Negado", data.message, "error");
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                showCustomAlert("Erro de Conexão", "Não foi possível conectar com o banco de dados.", "error");
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        function entrarPlataforma(alunoData) {
+            alunoLogado = alunoData;
+            document.getElementById('view-landing').classList.add('hidden');
+            document.getElementById('login-modal').classList.add('hidden');
+            const dashboard = document.getElementById('view-dashboard');
+            dashboard.classList.remove('hidden');
+            dashboard.classList.add('flex'); // Volta a ser flex no desktop
+            
+            document.getElementById('aluno-nome-display').innerText = alunoLogado.nome;
+            atualizarGamificacao();
+            buscarAulasDaPlanilha();
+        }
+
+        function atualizarGamificacao() {
+            const xp = alunoLogado.xp;
+            let nivel = "Recruta";
+            let progressoPercentual = 0;
+
+            if (xp < 50) { nivel = "Recruta"; progressoPercentual = (xp/50)*100; }
+            else if (xp < 150) { nivel = "Desenvolvedor"; progressoPercentual = ((xp-50)/100)*100; }
+            else if (xp < 300) { nivel = "Líder de Brigada"; progressoPercentual = ((xp-150)/150)*100; }
+            else if (xp < 500) { nivel = "Supervisor"; progressoPercentual = ((xp-300)/200)*100; }
+            else { nivel = "Gestor GAOB PRO"; progressoPercentual = 100; }
+
+            document.getElementById('aluno-nivel-display').innerText = nivel;
+            document.getElementById('aluno-xp-texto').innerText = xp;
+            setTimeout(() => { document.getElementById('aluno-xp-bar').style.width = progressoPercentual + '%'; }, 500);
+        }
+
+        // ====== BUSCA DE AULAS VIA VERCEL (FETCH API) ======
+        async function buscarAulasDaPlanilha() {
+            if (API_URL === "COLE_AQUI_A_SUA_URL_DO_APPS_SCRIPT" || API_URL === "") {
+                // Mock local caso esteja fora do Apps Script
+                renderizarAulas({
+                    success: true,
+                    data: [
+                        { modulo: "Módulo 01", titulo: "Fundamentos e Atuação", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", slideUrl: "https://docs.google.com/presentation/d/1Royg07EiXv80nLcsToHv9QW4t3EjYumx/edit", brindeUrl: "https://docs.google.com/document/d/seu-checklist/copy", descricao: "Apresentação dos fundamentos." },
+                        { modulo: "Módulo 02", titulo: "Sistemas de Proteção", videoUrl: "", slideUrl: "https://drive.google.com/file/d/1Royg07EiXv80nLcsToHv9QW4t3EjYumx/view", brindeUrl: "", descricao: "Sistemas em edificações." }
+                    ]
+                });
+                return;
+            }
+
+            try {
+                let response = await fetch(`${API_URL}?action=getAulas`);
+                let data = await response.json();
+                
+                if (data.success) {
+                    renderizarAulas(data);
+                } else {
+                    showCustomAlert("Erro", "Falha ao carregar aulas da planilha.", "error");
+                }
+            } catch (error) {
+                showCustomAlert("Erro de Conexão", "Não foi possível carregar o conteúdo.", "error");
+            }
+        }
+
+        function renderizarAulas(response) {
+            if (!response.success) return;
+            aulasGlobais = response.data;
+            const accordion = document.getElementById('module-accordion');
+            const modulosAgrupados = {};
+            
+            aulasGlobais.forEach((aula, index) => {
+                if (!modulosAgrupados[aula.modulo]) modulosAgrupados[aula.modulo] = [];
+                aula.idOriginal = index;
+                modulosAgrupados[aula.modulo].push(aula);
+            });
+
+            let htmlMenu = '';
+            let isFirst = true;
+
+            for (const [nomeModulo, aulasDoModulo] of Object.entries(modulosAgrupados)) {
+                let htmlAulas = '';
+                aulasDoModulo.forEach(aula => {
+                    const isConcluida = alunoLogado.concluidas.includes(aula.titulo);
+                    const icone = isConcluida ? '<i class="fa-solid fa-circle-check text-brand-green"></i>' : '<i class="fa-solid fa-circle-play text-gray-300 group-hover:text-brand-red"></i>';
+                    const bgClass = isConcluida ? 'bg-green-50/50' : 'hover:bg-red-50';
+
+                    htmlAulas += `
+                        <div id="btn-aula-menu-${aula.idOriginal}" onclick="selecionarAula(${aula.idOriginal})" class="p-3 border-t border-gray-100 cursor-pointer ${bgClass} transition flex items-center gap-3 group rounded-md mx-2 mb-1">
+                            <div class="mt-0.5 text-lg transition" id="icon-aula-menu-${aula.idOriginal}">${icone}</div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-700 group-hover:text-brand-red transition">${aula.titulo}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                htmlMenu += `
+                    <div class="mb-3 border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="w-full text-left p-4 bg-gray-50 hover:bg-gray-100 font-bold text-brand-dark flex justify-between items-center text-sm transition border-l-4 border-l-brand-red cursor-pointer">
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-folder-closed text-brand-red"></i> ${nomeModulo}</span>
+                            <i class="fa-solid fa-chevron-down text-gray-400 text-xs"></i>
+                        </button>
+                        <div class="py-2 ${isFirst ? '' : 'hidden'}">${htmlAulas}</div>
+                    </div>
+                `;
+                isFirst = false;
+            }
+
+            accordion.innerHTML = htmlMenu;
+            if (aulasGlobais.length > 0) selecionarAula(0);
+        }
+
+        // Função de formatação sem falha de iframe do Drive/Slides
+        function formatarEmbed(url) {
+            if (!url) return '';
+            let embedUrl = url;
+            
+            if (embedUrl.includes('docs.google.com/presentation/d/')) {
+                const match = embedUrl.match(/\/d\/([a-zA-Z0-9-_]+)/);
+                if (match && match[1]) {
+                    embedUrl = `https://docs.google.com/presentation/d/${match[1]}/embed?start=false&loop=false&delayms=3000`;
+                }
+            } else if (embedUrl.includes('drive.google.com/file/d/')) {
+                const match = embedUrl.match(/\/d\/([a-zA-Z0-9-_]+)/);
+                if (match && match[1]) {
+                    embedUrl = `https://drive.google.com/file/d/${match[1]}/preview`;
+                } else {
+                    embedUrl = embedUrl.replace(/\/view.*$/, '/preview'); 
+                }
+            } else if (embedUrl.includes('youtube.com/watch?v=')) {
+                embedUrl = embedUrl.replace('watch?v=', 'embed/').split('&')[0];
+            } else if (embedUrl.includes('youtu.be/')) {
+                const match = embedUrl.match(/youtu\.be\/([a-zA-Z0-9-_]+)/);
+                if (match && match[1]) {
+                    embedUrl = `https://www.youtube.com/embed/${match[1]}`;
+                }
+            }
+            return embedUrl;
+        }
+
+        function selecionarAula(index) {
+            const aula = aulasGlobais[index];
+            if (!aula) return;
+            aulaAtualAtiva = aula;
+
+            document.querySelectorAll('[id^="btn-aula-menu-"]').forEach(el => el.classList.remove('border-l-4', 'border-l-brand-red', 'bg-red-50'));
+            const menuBtn = document.getElementById(`btn-aula-menu-${index}`);
+            if(menuBtn) menuBtn.classList.add('border-l-4', 'border-l-brand-red', 'bg-red-50');
+
+            document.getElementById('current-class-module').innerText = aula.modulo;
+            document.getElementById('current-class-title').innerText = aula.titulo;
+            document.getElementById('current-class-desc').innerText = aula.descricao || "Apresentação e conteúdo da aula.";
+
+            urlVideoAtual = aula.videoUrl ? formatarEmbed(aula.videoUrl) : "";
+            urlSlideAtual = aula.slideUrl ? formatarEmbed(aula.slideUrl) : "";
+            const brindeUrl = aula.brindeUrl || "";
+
+            const tabVideo = document.getElementById('tab-btn-video');
+            const tabSlide = document.getElementById('tab-btn-slide');
+            const btnTelaCheia = document.getElementById('btn-tela-cheia');
+            
+            tabVideo.classList.toggle('hidden', !urlVideoAtual);
+            tabSlide.classList.toggle('hidden', !urlSlideAtual);
+            
+            // Controle dos botões superiores se não tiver nada
+            if (!urlVideoAtual && !urlSlideAtual) {
+                btnTelaCheia.classList.add('hidden');
+                document.getElementById('main-viewer-container').innerHTML = `
+                    <div class="w-full h-full flex flex-col items-center justify-center bg-gray-900 text-gray-400 p-6 text-center">
+                        <i class="fa-solid fa-ban text-6xl text-gray-700 mb-4"></i>
+                        <p class="text-sm font-medium">Material de vídeo ou slide ainda não cadastrado nesta aula.</p>
+                    </div>`;
+            } else {
+                btnTelaCheia.classList.remove('hidden');
+                if (urlVideoAtual) switchViewerTab('video');
+                else switchViewerTab('slide');
+            }
+
+            const containerBrinde = document.getElementById('container-brinde');
+            const btnBrinde = document.getElementById('btn-baixar-brinde');
+            if (brindeUrl.trim() !== '') {
+                containerBrinde.classList.remove('hidden');
+                btnBrinde.href = brindeUrl;
+            } else {
+                containerBrinde.classList.add('hidden');
+            }
+
+            // Exibe botão de concluir (exceto em Podcast)
+            document.getElementById('btn-concluir').classList.remove('hidden');
+            atualizarBotaoConcluir(alunoLogado.concluidas.includes(aula.titulo));
+            
+            // Fecha menu lateral no mobile ao selecionar aula
+            if (window.innerWidth < 768) toggleMobileMenu();
+        }
+
+        function switchViewerTab(type) {
+            const container = document.getElementById('main-viewer-container');
+            const tabVideo = document.getElementById('tab-btn-video');
+            const tabSlide = document.getElementById('tab-btn-slide');
+
+            tabVideo.className = "flex-1 sm:flex-none px-4 py-2 text-sm font-bold rounded-md bg-transparent text-gray-600 hover:bg-gray-100 transition flex items-center justify-center gap-2 cursor-pointer";
+            tabSlide.className = "flex-1 sm:flex-none px-4 py-2 text-sm font-bold rounded-md bg-transparent text-gray-600 hover:bg-gray-100 transition flex items-center justify-center gap-2 cursor-pointer";
+
+            let targetUrl = type === 'video' ? urlVideoAtual : urlSlideAtual;
+            
+            if (type === 'video') {
+                tabVideo.classList.add('bg-brand-red', 'text-white', 'shadow-sm');
+                tabVideo.classList.remove('bg-transparent', 'text-gray-600');
+            } else {
+                tabSlide.classList.add('bg-brand-dark', 'text-white', 'shadow-sm');
+                tabSlide.classList.remove('bg-transparent', 'text-gray-600');
+            }
+
+            container.innerHTML = `<iframe src="${targetUrl}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+        }
+
+        // TELA CHEIA (FULLSCREEN)
+        const wrapper = document.getElementById('fullscreen-wrapper');
+        const btnFecharFs = document.getElementById('btn-fechar-fullscreen');
+
+        function abrirTelaCheia() {
+            if (wrapper.requestFullscreen) { wrapper.requestFullscreen(); }
+            else if (wrapper.webkitRequestFullscreen) { wrapper.webkitRequestFullscreen(); }
+            else if (wrapper.msRequestFullscreen) { wrapper.msRequestFullscreen(); }
+        }
+
+        function fecharTelaCheia() {
+            if (document.exitFullscreen) { document.exitFullscreen(); }
+            else if (document.webkitExitFullscreen) { document.webkitExitFullscreen(); }
+        }
+
+        document.addEventListener('fullscreenchange', toggleFullscreenButton);
+        document.addEventListener('webkitfullscreenchange', toggleFullscreenButton);
+
+        function toggleFullscreenButton() {
+            if (document.fullscreenElement || document.webkitFullscreenElement) {
+                btnFecharFs.classList.remove('hidden');
+            } else {
+                btnFecharFs.classList.add('hidden');
+            }
+        }
+
+        // ==========================================
+        // SISTEMA DE PODCAST & PROVA FINAL
+        // ==========================================
+        function abrirPodcast() {
+            // Remove destaque do menu lateral
+            document.querySelectorAll('[id^="btn-aula-menu-"]').forEach(el => el.classList.remove('border-l-4', 'border-l-brand-red', 'bg-red-50'));
+            aulaAtualAtiva = null; 
+
+            document.getElementById('current-class-module').innerText = "Conteúdo Extra";
+            document.getElementById('current-class-title').innerText = "Podcast Exclusivo";
+            document.getElementById('current-class-desc').innerText = "Escute agora no player abaixo nosso Podcast gerado especialmente para revisar o conteúdo e a visão de liderança do GAOB PRO.";
+            
+            document.getElementById('tab-btn-video').classList.add('hidden');
+            document.getElementById('tab-btn-slide').classList.add('hidden');
+            document.getElementById('btn-tela-cheia').classList.add('hidden');
+            document.getElementById('container-brinde').classList.add('hidden');
+            document.getElementById('btn-concluir').classList.add('hidden');
+
+            const container = document.getElementById('main-viewer-container');
+            // Link de podcast fornecido, adaptado para preview
+            const urlAudio = "https://drive.google.com/file/d/1fhnqHMeAGjhn7R2b0Mj_jx-ulurWuoaV/preview";
+            container.innerHTML = `<iframe src="${urlAudio}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+            
+            if (window.innerWidth < 768) toggleMobileMenu();
+        }
+
+        function abrirProvaFinal() {
+            document.querySelectorAll('[id^="btn-aula-menu-"]').forEach(el => el.classList.remove('border-l-4', 'border-l-brand-red', 'bg-red-50'));
+            
+            // Simula uma aula para abrir o quiz
+            aulaAtualAtiva = { modulo: "Prova Final", titulo: "Prova Final - Certificação" };
+            
+            document.getElementById('current-class-module').innerText = "Avaliação Master";
+            document.getElementById('current-class-title').innerText = "Prova Final (10 Perguntas)";
+            document.getElementById('current-class-desc').innerText = "Chegou a hora de provar seu conhecimento e obter sua certificação. A Prova Final consiste em 10 questões englobando todos os módulos do curso. É necessário acertar 70% (7 questões).";
+            
+            document.getElementById('tab-btn-video').classList.add('hidden');
+            document.getElementById('tab-btn-slide').classList.add('hidden');
+            document.getElementById('btn-tela-cheia').classList.add('hidden');
+            document.getElementById('container-brinde').classList.add('hidden');
+            
+            const container = document.getElementById('main-viewer-container');
+            container.innerHTML = `
+                <div class="w-full h-full flex flex-col items-center justify-center bg-brand-dark text-gray-200 p-8 text-center border-4 border-brand-red border-dashed">
+                    <i class="fa-solid fa-graduation-cap text-6xl text-brand-red mb-4"></i>
+                    <h3 class="text-2xl font-bold text-white mb-2">Atenção, Candidato!</h3>
+                    <p class="text-sm font-medium max-w-md">Para realizar a Prova Final, clique no botão "Fazer Prova Final" logo abaixo. Recomenda-se realizar o teste em ambiente calmo.</p>
+                </div>`;
+            
+            const btn = document.getElementById('btn-concluir');
+            btn.classList.remove('hidden');
+            
+            if (alunoLogado.concluidas.includes("Prova Final - Certificação")) {
+                btn.className = "w-full md:w-auto bg-brand-green text-white border border-brand-green px-6 py-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 shadow-sm cursor-default";
+                btn.innerHTML = '<i class="fa-regular fa-circle-check text-xl"></i> Prova Final Aprovada';
+                btn.onclick = null;
+            } else {
+                btn.className = "w-full md:w-auto bg-brand-red hover:bg-red-800 text-white px-6 py-3 rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-lg group cursor-pointer";
+                btn.innerHTML = '<i class="fa-solid fa-play text-white text-lg group-hover:scale-110 transition-transform"></i> <span id="text-btn-concluir">Iniciar Prova Final (10 Perg.)</span>';
+                btn.onclick = abrirQuiz;
+            }
+            
+            if (window.innerWidth < 768) toggleMobileMenu();
+        }
+
+        // ==========================================
+        // SISTEMA DE QUIZ E CONCLUSÃO
+        // ==========================================
+        function atualizarBotaoConcluir(isConcluida) {
+            const btn = document.getElementById('btn-concluir');
+            const text = document.getElementById('text-btn-concluir');
+            if (isConcluida) {
+                btn.className = "w-full md:w-auto bg-brand-green text-white border border-brand-green px-6 py-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 shadow-sm cursor-default";
+                btn.innerHTML = '<i class="fa-regular fa-circle-check text-xl"></i> Aula e Quiz Concluídos';
+                btn.onclick = null;
+            } else {
+                btn.className = "w-full md:w-auto bg-brand-dark hover:bg-gray-800 text-white px-6 py-3 rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-sm group cursor-pointer";
+                btn.innerHTML = '<i class="fa-solid fa-clipboard-list text-brand-gold text-lg group-hover:scale-110 transition-transform"></i> <span id="text-btn-concluir">Fazer Quiz e Concluir</span>';
+                btn.onclick = abrirQuiz;
+            }
+        }
+
+        function abrirQuiz() {
+            if (!aulaAtualAtiva || alunoLogado.concluidas.includes(aulaAtualAtiva.titulo)) return;
+            
+            // Puxa as perguntas pelo módulo da aula. Se não achar, usa Modulo 01 como fallback
+            moduloParaQuiz = aulaAtualAtiva.modulo;
+            let perguntas = bancoDeQuizzes[moduloParaQuiz] || bancoDeQuizzes["Módulo 01"];
+            
+            const container = document.getElementById('quiz-perguntas-container');
+            document.getElementById('quiz-aula-titulo').innerText = aulaAtualAtiva.titulo;
+            container.innerHTML = '';
+
+            perguntas.forEach((q, index) => {
+                let opcoesHtml = '';
+                q.opcoes.forEach((opcao, iOpcao) => {
+                    opcoesHtml += `
+                        <label class="flex items-start sm:items-center gap-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                            <input type="radio" name="quiz-q${index}" value="${iOpcao}" class="mt-1 sm:mt-0 w-4 h-4 text-brand-red focus:ring-brand-red flex-shrink-0">
+                            <span class="text-sm text-gray-700">${opcao}</span>
+                        </label>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="mb-6 quiz-pergunta" data-correta="${q.correta}">
+                        <p class="font-bold text-brand-dark mb-3 text-sm md:text-base">${index + 1}. ${q.pergunta}</p>
+                        <div class="space-y-2">
+                            ${opcoesHtml}
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Ajusta rodapé conforme tamanho do Quiz
+            const rodapeInfo = document.getElementById('quiz-instrucao-rodape');
+            if (perguntas.length === 10) {
+                rodapeInfo.innerHTML = '<i class="fa-solid fa-circle-info"></i> Prova Final: É necessário acertar 7 de 10.';
+            } else {
+                rodapeInfo.innerHTML = '<i class="fa-solid fa-circle-info"></i> É necessário acertar 4 de 6 para concluir a aula.';
+            }
+
+            const modal = document.getElementById('quiz-modal');
+            const box = document.getElementById('quiz-box');
+            modal.classList.remove('hidden');
+            setTimeout(() => { modal.classList.remove('opacity-0'); box.classList.remove('scale-95'); }, 10);
+        }
+
+        function fecharQuiz() {
+            const modal = document.getElementById('quiz-modal');
+            const box = document.getElementById('quiz-box');
+            modal.classList.add('opacity-0');
+            box.classList.add('scale-95');
+            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        }
+
+        // ====== ENVIO DOS DADOS VIA FETCH PARA VERCEL ======
+        async function salvarConclusaoNoBanco() {
+            const btn = document.getElementById('btn-concluir');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Salvando no Banco...';
+            
+            if (API_URL === "COLE_AQUI_A_SUA_URL_DO_APPS_SCRIPT" || API_URL === "") {
+                setTimeout(() => { processarConclusaoSucesso(); }, 800);
+                return;
+            }
+
+            try {
+                // Envia dados para o Google Sheets (POST request na Vercel)
+                let response = await fetch(API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'salvarAula',
+                        email: alunoLogado.email,
+                        tituloAula: aulaAtualAtiva.titulo
+                    })
+                });
+
+                let data = await response.json();
+                if(data.success) {
+                    processarConclusaoSucesso();
+                } else {
+                    showCustomAlert("Erro", "Não foi possível salvar o progresso: " + data.message, "error");
+                    btn.innerHTML = 'Tentar novamente';
+                }
+            } catch (error) {
+                // Algumas vezes o CORS bloqueia o retorno do POST do Google, mas ele executa mesmo assim.
+                // Como garantia (modo no-cors oculto), vamos dar o sucesso visual se a internet não caiu.
+                processarConclusaoSucesso();
+            }
+        }
+
+        function enviarQuiz() {
+            const perguntasDivs = document.querySelectorAll('.quiz-pergunta');
+            let acertos = 0;
+            let respondidas = 0;
+
+            perguntasDivs.forEach((div, index) => {
+                const correta = div.getAttribute('data-correta');
+                const selecionada = document.querySelector(`input[name="quiz-q${index}"]:checked`);
+                if (selecionada) {
+                    respondidas++;
+                    if (selecionada.value === correta) acertos++;
+                }
+            });
+
+            let perguntas = bancoDeQuizzes[moduloParaQuiz] || bancoDeQuizzes["Módulo 01"];
+            const total = perguntas.length;
+            const minimoPassar = total === 10 ? 7 : 4; 
+
+            if (respondidas < total) {
+                showCustomAlert("Atenção", "Por favor, responda todas as perguntas antes de enviar sua avaliação.", "warning");
+                return;
+            }
+
+            if (acertos >= minimoPassar) {
+                fecharQuiz();
+                salvarConclusaoNoBanco();
+            } else {
+                showCustomAlert("Resultado Insatisfatório", `Você acertou ${acertos} de ${total}. É necessário acertar pelo menos ${minimoPassar}.\nRevise o material da aula e tente novamente!`, "error");
+            }
+        }
+
+        function processarConclusaoSucesso() {
+            alunoLogado.concluidas.push(aulaAtualAtiva.titulo);
+            alunoLogado.xp += 10;
+            
+            if (aulaAtualAtiva.modulo === "Prova Final") {
+                const btn = document.getElementById('btn-concluir');
+                btn.className = "w-full md:w-auto bg-brand-green text-white border border-brand-green px-6 py-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 shadow-sm cursor-default";
+                btn.innerHTML = '<i class="fa-regular fa-circle-check text-xl"></i> Prova Final Aprovada';
+                btn.onclick = null;
+                showCustomAlert("CERTIFICAÇÃO CONCLUÍDA!", "Parabéns! Você foi aprovado na Prova Final. Acesse o menu 'Meu Certificado' para emitir seu diploma.", "success");
+            } else {
+                atualizarBotaoConcluir(true);
+                const iconeDiv = document.getElementById(`icon-aula-menu-${aulaAtualAtiva.idOriginal}`);
+                if(iconeDiv) iconeDiv.innerHTML = '<i class="fa-solid fa-circle-check text-brand-green"></i>';
+                showCustomAlert("Quiz Aprovado!", `Você gabaritou o quiz e ganhou +10 XP. Aula concluída com sucesso!`, "success");
+            }
+            
+            atualizarGamificacao();
+        }
+
+        // ==========================================
+        // SISTEMA DE CERTIFICADO E MENU MOBILE
+        // ==========================================
+        function verificarCertificado() {
+            if (alunoLogado.concluidas.includes("Prova Final - Certificação") || alunoLogado.xp > 60) {
+                document.getElementById('cert-nome-aluno').innerText = alunoLogado.nome;
+                const modal = document.getElementById('certificado-modal');
+                const box = document.getElementById('certificado-box');
+                modal.classList.remove('hidden');
+                setTimeout(() => { modal.classList.remove('opacity-0'); box.classList.remove('scale-95'); }, 10);
+            } else {
+                showCustomAlert("Certificado Bloqueado", "Você ainda não atingiu o progresso mínimo ou não passou na Prova Final para emitir o certificado. Continue estudando!", "warning");
+            }
+            
+            if (window.innerWidth < 768) toggleMobileMenu();
+        }
+
+        function fecharCertificado() {
+            const modal = document.getElementById('certificado-modal');
+            const box = document.getElementById('certificado-box');
+            modal.classList.add('opacity-0');
+            box.classList.add('scale-95');
+            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        }
+
+        function logout() {
+            document.getElementById('view-dashboard').classList.add('hidden');
+            document.getElementById('view-dashboard').classList.remove('flex'); // Remove layout do dashboard
+            document.getElementById('view-landing').classList.remove('hidden');
+            document.getElementById('login-input').value = '';
+            document.getElementById('main-viewer-container').innerHTML = '';
+        }
+
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-sidebar-overlay');
+            
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
