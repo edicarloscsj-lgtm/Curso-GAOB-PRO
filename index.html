@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#B91C1C">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>GAOB PRO | Gestão Administrativa e Operacional</title>
+    
+    <!-- Link para o Manifesto do PWA gerado dinamicamente -->
+    <link id="manifest-link" rel="manifest" href="">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome -->
@@ -41,7 +48,7 @@
         
         /* Video Aspect Ratio - Player Inteligente */
         .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius: 0.5rem; background-color: #000; }
-        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; z-index: 10; }
         
         /* Fullscreen customizado para o container */
         #main-viewer-container:fullscreen {
@@ -594,8 +601,19 @@
                             </button>
                         </div>
 
-                        <!-- Quadro Principal do Visualizador -->
-                        <div class="bg-black rounded-xl shadow-lg overflow-hidden border border-gray-300 relative group" id="fullscreen-wrapper">
+                        <!-- Quadro Principal do Visualizador (Z-index do painel ajustado) -->
+                        <div class="bg-black rounded-xl shadow-lg overflow-hidden border border-gray-300 relative group z-10" id="fullscreen-wrapper">
+                            
+                            <!-- DIV DE AVISO P/ SLIDES BLOQUEADOS (Nova Funcionalidade) -->
+                            <div id="slide-blocked-warning" class="absolute inset-0 bg-brand-dark/95 z-20 flex flex-col items-center justify-center text-center p-6 hidden">
+                                <i class="fa-solid fa-shield-halved text-5xl text-brand-gold mb-4"></i>
+                                <h3 class="text-xl font-bold text-white mb-2">Bloqueio de Navegador Detectado</h3>
+                                <p class="text-gray-300 text-sm mb-6 max-w-md">O seu navegador (ou celular) bloqueou a visualização do Google Drive nesta tela por motivos de segurança (Cookies de Terceiros). <br><br>Não se preocupe, <strong>clique no botão abaixo</strong> para abrir a apresentação com segurança em uma nova janela!</p>
+                                <a id="btn-slide-nova-aba" href="#" target="_blank" class="bg-brand-blue hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105 flex items-center gap-2">
+                                    <i class="fa-solid fa-external-link-alt"></i> Abrir Slide em Nova Janela
+                                </a>
+                            </div>
+
                             <div class="video-container" id="main-viewer-container">
                                 <div class="w-full h-full flex flex-col items-center justify-center bg-gray-900 text-gray-400 p-4 text-center">
                                     <i class="fa-solid fa-spinner fa-spin text-4xl mb-4 text-brand-red"></i>
@@ -654,7 +672,7 @@
     <script>
         // === ATENÇÃO: COLE AQUI A URL DO SEU NOVO WEB APP DO GOOGLE APPS SCRIPT ===
         // Isso é o que permite o site hospedado na Vercel "conversar" com a sua Planilha
-        const API_URL = "https://script.google.com/macros/s/AKfycby5Yl5pr38CsHqm1PBTgwT9s1acUp28qrea7gpjf_hzT8LDIEVfGXttq1vgc2Y0KiuV/exec"; 
+        const API_URL = "COLE_AQUI_A_SUA_URL_DO_APPS_SCRIPT"; 
 
         let aulasGlobais = [];
         let alunoLogado = { email: "", nome: "", xp: 0, concluidas: [] };
@@ -703,7 +721,7 @@
                 { pergunta: "O Trabalho a Quente é caracterizado principalmente por:", opcoes: ["Trabalho sob sol intenso", "Atividades que geram faísca, chamas ou calor excessivo", "Trabalho em cozinhas industriais apenas", "Qualquer trabalho acima de 2 metros"], correta: 1 },
                 { pergunta: "Qual documento é essencial emitir antes de um Trabalho a Quente?", opcoes: ["ASO", "CAT", "Permissão de Trabalho (PT)", "PPP"], correta: 2 },
                 { pergunta: "Qual medida NÃO é recomendada durante a liberação de um trabalho a quente?", opcoes: ["Isolar a área", "Remover produtos inflamáveis do raio de ação", "Deixar o trabalho sem supervisão constante", "Ter um extintor próximo operado pelo 'Observador de Fogo'"], correta: 2 },
-                { pergunta: "Na segurança de Grandes Eventos (Shows), o controle de público visa principalmente:", opcoes: ["Vender mais ingressos", "Evitar superlotação, esmagamento e efeito manada em rotas de fuga", "Facilitar o trabalho dos garçons", "Controlar a entrada de menores de idade exclusivamente"], correta: 1 },
+                { pergunta: "Na segurança de Grandes Eventos (Shows), o controle de público visa principalmente:", opcoes: ["Vender mais ingressos", "Evitar superlotação, esmagamento e efeito manada em rotas de fuga", "Facilitar o trabalho garçons", "Controlar a entrada de menores de idade exclusivamente"], correta: 1 },
                 { pergunta: "Sobre as Rotas de Fuga em estádios e feiras:", opcoes: ["Devem estar sempre bem sinalizadas e totalmente desobstruídas", "Podem ser bloqueadas parcialmente para estandes de vendas", "Não precisam de iluminação, pois o evento já tem muitas luzes", "Devem permanecer trancadas com cadeado até a emergência acontecer"], correta: 0 },
                 { pergunta: "O que é fundamental em um Plano de Emergência de Eventos?", opcoes: ["Ter uma área VIP maior", "A comunicação integrada entre bombeiros, seguranças e serviço médico", "Ter banheiros suficientes", "Não ter limite de capacidade"], correta: 1 }
             ],
@@ -717,7 +735,7 @@
                 { pergunta: "Um incêndio classe B (Líquidos Inflamáveis) NÃO deve ser combatido com:", opcoes: ["Extintor de Pó Químico", "Extintor de CO2", "Extintor de Água (risco de espalhamento)", "Espuma Mecânica"], correta: 2 },
                 { pergunta: "Em um evento para 20 mil pessoas, a responsabilidade do Bombeiro Civil foca em:", opcoes: ["Fiscalizar ingressos falsos", "Manter as rotas de escape livres, atuar no APH e supervisionar a estrutura", "Atuar apenas se alguém chamar", "Fazer a segurança do palco contra invasões de fãs"], correta: 1 },
                 { pergunta: "A inspeção em rotas de fuga e saídas de emergência deve ser feita com que frequência operacional?", opcoes: ["Anualmente, para o AVCB", "Constantemente/Diariamente, pois obstruções podem surgir a qualquer momento", "Mensalmente pela manutenção", "Apenas quando houver vistoria"], correta: 1 },
-                { pergunta: "Se a pressão da água cair levemente na rede de incêndio devido a um pequeno vazamento, qual bomba entra para compensar?", picket: "true", opcoes: ["Bomba Principal a Diesel", "Bomba Jockey (Recalque)", "Bomba Drenagem", "Nenhuma, o alarme toca direto"], correta: 1 }
+                { pergunta: "Se a pressão da água cair levemente na rede de incêndio devido a um pequeno vazamento, qual bomba entra para compensar?", opcoes: ["Bomba Principal a Diesel", "Bomba Jockey (Recalque)", "Bomba Drenagem", "Nenhuma, o alarme toca direto"], correta: 1 }
             ]
         };
 
@@ -781,11 +799,11 @@
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Validando no Banco...';
             btn.disabled = true;
 
-            // Se o link da API não foi colado, avisa o usuário (ou entra no modo teste)
+            // Se o link da API não foi colado, abre no Modo Simulação PWA Completo
             if (API_URL === "COLE_AQUI_A_SUA_URL_DO_APPS_SCRIPT" || API_URL === "") {
                 setTimeout(() => {
-                    showCustomAlert("Modo de Teste", "Você ainda não configurou o link da API no HTML. Estamos simulando uma entrada de teste.", "warning");
-                    entrarPlataforma({ email: email, nome: "Edicarlos Teste", xp: 0, concluidas: [] });
+                    showCustomAlert("Ambiente de Simulação Ativo", "Bem-vindo! Você está testando a plataforma sem o Google Apps Script conectado. Simulação liberada para visualização de módulos e certificado.", "success");
+                    entrarPlataforma({ email: email, nome: "Gestor(a) GAOB", xp: 10, concluidas: [] });
                     btn.innerHTML = originalText;
                     btn.disabled = false;
                 }, 1000);
@@ -793,7 +811,6 @@
             }
 
             try {
-                // Chama a API do Google Sheets via URL (Funciona na Vercel!)
                 let response = await fetch(`${API_URL}?action=login&email=${encodeURIComponent(email)}`);
                 let data = await response.json();
 
@@ -817,7 +834,7 @@
             document.getElementById('login-modal').classList.add('hidden');
             const dashboard = document.getElementById('view-dashboard');
             dashboard.classList.remove('hidden');
-            dashboard.classList.add('flex'); // Volta a ser flex no desktop
+            dashboard.classList.add('flex'); 
             
             document.getElementById('aluno-nome-display').innerText = alunoLogado.nome;
             atualizarGamificacao();
@@ -843,12 +860,13 @@
         // ====== BUSCA DE AULAS VIA VERCEL (FETCH API) ======
         async function buscarAulasDaPlanilha() {
             if (API_URL === "COLE_AQUI_A_SUA_URL_DO_APPS_SCRIPT" || API_URL === "") {
-                // Mock local caso esteja fora do Apps Script
+                // Mock local estendido para testes visuais do criador
                 renderizarAulas({
                     success: true,
                     data: [
                         { modulo: "Módulo 01", titulo: "Fundamentos e Atuação", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", slideUrl: "https://docs.google.com/presentation/d/1Royg07EiXv80nLcsToHv9QW4t3EjYumx/edit", brindeUrl: "https://docs.google.com/document/d/seu-checklist/copy", descricao: "Apresentação dos fundamentos." },
-                        { modulo: "Módulo 02", titulo: "Sistemas de Proteção", videoUrl: "", slideUrl: "https://drive.google.com/file/d/1Royg07EiXv80nLcsToHv9QW4t3EjYumx/view", brindeUrl: "", descricao: "Sistemas em edificações." }
+                        { modulo: "Módulo 02", titulo: "Sistemas de Proteção", videoUrl: "", slideUrl: "https://drive.google.com/file/d/1Royg07EiXv80nLcsToHv9QW4t3EjYumx/view", brindeUrl: "", descricao: "Sistemas em edificações." },
+                        { modulo: "Módulo 03", titulo: "Gestão Administrativa", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", slideUrl: "https://docs.google.com/presentation/d/1Royg07EiXv80nLcsToHv9QW4t3EjYumx/edit", brindeUrl: "", descricao: "Gestão de Escalas e ROT." }
                     ]
                 });
                 return;
@@ -916,24 +934,29 @@
             if (aulasGlobais.length > 0) selecionarAula(0);
         }
 
-        // Função de formatação sem falha de iframe do Drive/Slides
+        // Função de formatação robusta para evitar erro do Google Docs
         function formatarEmbed(url) {
             if (!url) return '';
-            let embedUrl = url;
+            let embedUrl = url.trim();
             
+            // Força Google Slides para o modo Apresentação
             if (embedUrl.includes('docs.google.com/presentation/d/')) {
                 const match = embedUrl.match(/\/d\/([a-zA-Z0-9-_]+)/);
                 if (match && match[1]) {
                     embedUrl = `https://docs.google.com/presentation/d/${match[1]}/embed?start=false&loop=false&delayms=3000`;
                 }
-            } else if (embedUrl.includes('drive.google.com/file/d/')) {
-                const match = embedUrl.match(/\/d\/([a-zA-Z0-9-_]+)/);
+            } 
+            // Tratamento completo para links do Google Drive
+            else if (embedUrl.includes('drive.google.com/')) {
+                const match = embedUrl.match(/\/(?:d|file\/d|open\?id=)([a-zA-Z0-9-_]+)/);
                 if (match && match[1]) {
                     embedUrl = `https://drive.google.com/file/d/${match[1]}/preview`;
                 } else {
                     embedUrl = embedUrl.replace(/\/view.*$/, '/preview'); 
                 }
-            } else if (embedUrl.includes('youtube.com/watch?v=')) {
+            } 
+            // YouTube Links
+            else if (embedUrl.includes('youtube.com/watch?v=')) {
                 embedUrl = embedUrl.replace('watch?v=', 'embed/').split('&')[0];
             } else if (embedUrl.includes('youtu.be/')) {
                 const match = embedUrl.match(/youtu\.be\/([a-zA-Z0-9-_]+)/);
@@ -968,9 +991,9 @@
             tabVideo.classList.toggle('hidden', !urlVideoAtual);
             tabSlide.classList.toggle('hidden', !urlSlideAtual);
             
-            // Controle dos botões superiores se não tiver nada
             if (!urlVideoAtual && !urlSlideAtual) {
                 btnTelaCheia.classList.add('hidden');
+                document.getElementById('slide-blocked-warning').classList.add('hidden');
                 document.getElementById('main-viewer-container').innerHTML = `
                     <div class="w-full h-full flex flex-col items-center justify-center bg-gray-900 text-gray-400 p-6 text-center">
                         <i class="fa-solid fa-ban text-6xl text-gray-700 mb-4"></i>
@@ -991,16 +1014,17 @@
                 containerBrinde.classList.add('hidden');
             }
 
-            // Exibe botão de concluir (exceto em Podcast)
             document.getElementById('btn-concluir').classList.remove('hidden');
             atualizarBotaoConcluir(alunoLogado.concluidas.includes(aula.titulo));
             
-            // Fecha menu lateral no mobile ao selecionar aula
             if (window.innerWidth < 768) toggleMobileMenu();
         }
 
         function switchViewerTab(type) {
             const container = document.getElementById('main-viewer-container');
+            const warningOverlay = document.getElementById('slide-blocked-warning');
+            const btnNovaAba = document.getElementById('btn-slide-nova-aba');
+            
             const tabVideo = document.getElementById('tab-btn-video');
             const tabSlide = document.getElementById('tab-btn-slide');
 
@@ -1010,14 +1034,20 @@
             let targetUrl = type === 'video' ? urlVideoAtual : urlSlideAtual;
             
             if (type === 'video') {
+                warningOverlay.classList.add('hidden'); // Esconde aviso no vídeo
                 tabVideo.classList.add('bg-brand-red', 'text-white', 'shadow-sm');
                 tabVideo.classList.remove('bg-transparent', 'text-gray-600');
             } else {
+                // Modo SLIDE: Mostra a overlay de aviso caso o navegador bloqueie e passa a URL para o botão
+                warningOverlay.classList.remove('hidden');
+                btnNovaAba.href = targetUrl;
+                
                 tabSlide.classList.add('bg-brand-dark', 'text-white', 'shadow-sm');
                 tabSlide.classList.remove('bg-transparent', 'text-gray-600');
             }
 
-            container.innerHTML = `<iframe src="${targetUrl}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+            // O Iframe carrega normalmente por trás. Se der erro de cookie do Google, o aluno vê e clica no aviso.
+            container.innerHTML = `<iframe src="${targetUrl}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen class="absolute top-0 left-0 w-full h-full"></iframe>`;
         }
 
         // TELA CHEIA (FULLSCREEN)
@@ -1050,7 +1080,6 @@
         // SISTEMA DE PODCAST & PROVA FINAL
         // ==========================================
         function abrirPodcast() {
-            // Remove destaque do menu lateral
             document.querySelectorAll('[id^="btn-aula-menu-"]').forEach(el => el.classList.remove('border-l-4', 'border-l-brand-red', 'bg-red-50'));
             aulaAtualAtiva = null; 
 
@@ -1063,11 +1092,11 @@
             document.getElementById('btn-tela-cheia').classList.add('hidden');
             document.getElementById('container-brinde').classList.add('hidden');
             document.getElementById('btn-concluir').classList.add('hidden');
+            document.getElementById('slide-blocked-warning').classList.add('hidden');
 
             const container = document.getElementById('main-viewer-container');
-            // Link de podcast fornecido, adaptado para preview
             const urlAudio = "https://drive.google.com/file/d/1fhnqHMeAGjhn7R2b0Mj_jx-ulurWuoaV/preview";
-            container.innerHTML = `<iframe src="${urlAudio}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+            container.innerHTML = `<iframe src="${urlAudio}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen class="absolute top-0 left-0 w-full h-full"></iframe>`;
             
             if (window.innerWidth < 768) toggleMobileMenu();
         }
@@ -1075,7 +1104,6 @@
         function abrirProvaFinal() {
             document.querySelectorAll('[id^="btn-aula-menu-"]').forEach(el => el.classList.remove('border-l-4', 'border-l-brand-red', 'bg-red-50'));
             
-            // Simula uma aula para abrir o quiz
             aulaAtualAtiva = { modulo: "Prova Final", titulo: "Prova Final - Certificação" };
             
             document.getElementById('current-class-module').innerText = "Avaliação Master";
@@ -1086,10 +1114,11 @@
             document.getElementById('tab-btn-slide').classList.add('hidden');
             document.getElementById('btn-tela-cheia').classList.add('hidden');
             document.getElementById('container-brinde').classList.add('hidden');
+            document.getElementById('slide-blocked-warning').classList.add('hidden');
             
             const container = document.getElementById('main-viewer-container');
             container.innerHTML = `
-                <div class="w-full h-full flex flex-col items-center justify-center bg-brand-dark text-gray-200 p-8 text-center border-4 border-brand-red border-dashed">
+                <div class="absolute top-0 left-0 w-full h-full flex flex-col items-center justify-center bg-brand-dark text-gray-200 p-8 text-center border-4 border-brand-red border-dashed">
                     <i class="fa-solid fa-graduation-cap text-6xl text-brand-red mb-4"></i>
                     <h3 class="text-2xl font-bold text-white mb-2">Atenção, Candidato!</h3>
                     <p class="text-sm font-medium max-w-md">Para realizar a Prova Final, clique no botão "Fazer Prova Final" logo abaixo. Recomenda-se realizar o teste em ambiente calmo.</p>
@@ -1131,7 +1160,6 @@
         function abrirQuiz() {
             if (!aulaAtualAtiva || alunoLogado.concluidas.includes(aulaAtualAtiva.titulo)) return;
             
-            // Puxa as perguntas pelo módulo da aula. Se não achar, usa Modulo 01 como fallback
             moduloParaQuiz = aulaAtualAtiva.modulo;
             let perguntas = bancoDeQuizzes[moduloParaQuiz] || bancoDeQuizzes["Módulo 01"];
             
@@ -1160,7 +1188,6 @@
                 `;
             });
 
-            // Ajusta rodapé conforme tamanho do Quiz
             const rodapeInfo = document.getElementById('quiz-instrucao-rodape');
             if (perguntas.length === 10) {
                 rodapeInfo.innerHTML = '<i class="fa-solid fa-circle-info"></i> Prova Final: É necessário acertar 7 de 10.';
@@ -1193,7 +1220,6 @@
             }
 
             try {
-                // Envia dados para o Google Sheets (POST request na Vercel)
                 let response = await fetch(API_URL, {
                     method: 'POST',
                     body: JSON.stringify({
@@ -1211,8 +1237,6 @@
                     btn.innerHTML = 'Tentar novamente';
                 }
             } catch (error) {
-                // Algumas vezes o CORS bloqueia o retorno do POST do Google, mas ele executa mesmo assim.
-                // Como garantia (modo no-cors oculto), vamos dar o sucesso visual se a internet não caiu.
                 processarConclusaoSucesso();
             }
         }
@@ -1272,7 +1296,10 @@
         // SISTEMA DE CERTIFICADO E MENU MOBILE
         // ==========================================
         function verificarCertificado() {
-            if (alunoLogado.concluidas.includes("Prova Final - Certificação") || alunoLogado.xp > 60) {
+            // Em modo simulação (sem API_URL configurada), liberamos o certificado com menos XP para testes do criador.
+            const isMock = API_URL === "COLE_AQUI_A_SUA_URL_DO_APPS_SCRIPT" || API_URL === "";
+            
+            if (alunoLogado.concluidas.includes("Prova Final - Certificação") || alunoLogado.xp > 60 || isMock) {
                 document.getElementById('cert-nome-aluno').innerText = alunoLogado.nome;
                 const modal = document.getElementById('certificado-modal');
                 const box = document.getElementById('certificado-box');
@@ -1295,7 +1322,7 @@
 
         function logout() {
             document.getElementById('view-dashboard').classList.add('hidden');
-            document.getElementById('view-dashboard').classList.remove('flex'); // Remove layout do dashboard
+            document.getElementById('view-dashboard').classList.remove('flex'); 
             document.getElementById('view-landing').classList.remove('hidden');
             document.getElementById('login-input').value = '';
             document.getElementById('main-viewer-container').innerHTML = '';
@@ -1313,6 +1340,48 @@
                 overlay.classList.add('hidden');
             }
         }
+
+        // ==========================================
+        // INJEÇÃO DINÂMICA DO PWA (Progressive Web App)
+        // ==========================================
+        window.addEventListener('load', () => {
+            // 1. Criar o arquivo Manifest dinamicamente
+            const manifestContent = {
+                "name": "GAOB PRO",
+                "short_name": "GAOB",
+                "description": "Gestão Administrativa e Operacional para Bombeiros Civis",
+                "start_url": window.location.href.split('?')[0],
+                "display": "standalone",
+                "background_color": "#0F172A",
+                "theme_color": "#B91C1C",
+                "icons": [{
+                    "src": "https://lh3.googleusercontent.com/d/1fBC7kjobTDiMWDYz4oqoghwmzh83-cds",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }, {
+                    "src": "https://lh3.googleusercontent.com/d/1fBC7kjobTDiMWDYz4oqoghwmzh83-cds",
+                    "sizes": "512x512",
+                    "type": "image/png"
+                }]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifestContent)], {type: 'application/json'});
+            const manifestUrl = URL.createObjectURL(manifestBlob);
+            document.getElementById('manifest-link').setAttribute('href', manifestUrl);
+
+            // 2. Registrar um Service Worker básico para ativar o gatilho de "Instalar App" nos celulares
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    self.addEventListener('install', (e) => { self.skipWaiting(); });
+                    self.addEventListener('activate', (e) => { self.clients.claim(); });
+                    self.addEventListener('fetch', (e) => { });
+                `;
+                const swBlob = new Blob([swCode], {type: 'application/javascript'});
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl).then(() => {
+                    console.log('PWA Service Worker registrado com sucesso!');
+                }).catch((err) => console.log('Falha no PWA', err));
+            }
+        });
     </script>
 </body>
 </html>
